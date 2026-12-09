@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="КИНО ТЕАТР — фильмдер, сеанстар, зал таңдау және онлайн билет броньдау." />
+  <title>КИНО ТЕАТР — Фильмдер мен билеттер</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("kino_theme")||"light"}catch(_){document.documentElement.dataset.theme="light"}</script>
+  <link rel="stylesheet" href="/style.css?v=4" />
+</head>
+<body>
+  <div class="topline"><span>🎬 ҚАЗАҚСТАН КИНОТЕАТРЛАРЫНДАҒЫ ЖАҢА ФИЛЬМДЕР БІЗДЕ</span><span>Күн сайын 10:00 – 00:30</span></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-page="home" aria-label="Кино Театр басты беті">
+        <span class="brand-icon"><span>▶</span></span>
+        <span class="brand-text">КИНО<span>ТЕАТР</span><small>СЕНІҢ КИНО ӘЛЕМІҢ</small></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Негізгі мәзір">
+        <a href="#home" data-page="home" class="nav-link active">Басты бет</a>
+        <a href="#movies" data-page="movies" class="nav-link">Фильмдер</a>
+        <a href="#sessions" data-page="sessions" class="nav-link">Сеанстар</a>
+        <a href="#halls" data-page="halls" class="nav-link">Залдар</a>
+        <a href="#account" data-page="account" class="nav-link">👤 Кабинет</a>
+        <a href="#tickets" data-page="tickets" class="nav-link">Билет табу</a>
+        <a href="#journal" data-page="journal" class="nav-link">📋 Журнал</a>
+        <a href="#about" data-page="about" class="nav-link">Біз туралы</a>
+      </nav>
+      <div class="header-actions"><button class="theme-btn" id="themeBtn" type="button" aria-label="Түнгі / күндізгі режим"><span class="theme-icon">🌙</span><span class="theme-label">Түн</span></button><button class="btn btn-ghost btn-small" id="userBtn" type="button" data-page="account">👤 Кіру</button><button class="hamburger" id="menuBtn" aria-label="Мәзірді ашу" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </div>
+  </header>
+  <main>
+    <!-- БАСТЫ БЕТ -->
+    <section id="page-home" class="page active">
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="pulse-dot"></span> КИНО ӘЛЕМІНЕ ҚОШ КЕЛДІҢІЗ</span>
+            <h1>ҮЛКЕН ЭКРАН.<br /><em>ҮЛКЕН ӘСЕР.</em><br />ЖАҢА ОҚИҒА.</h1>
+            <p>Жаңа премьералар, жайлы залдар және ең үздік әсерлер. Билетті онлайн таңдап, өз орныңызды бірнеше минутта броньдаңыз.</p>
+            <div class="hero-buttons"><button class="btn btn-primary" data-page="sessions">🎟 Билет таңдау <span>↗</span></button><button class="btn btn-outline" data-page="movies">Барлық фильмдер <span>→</span></button></div>
+            <div class="hero-trust"><div class="avatar-stack"><span>А</span><span>М</span><span>Д</span><span>Н</span></div><div><strong>800 орындық 3 зал</strong><small>Әр сеансқа нақты орын таңдау</small></div></div>
+          </div>
+          <div class="hero-art" aria-label="Кино афишаларының топтамасы">
+            <div class="orb orb-a"></div><div class="orb orb-b"></div>
+            <div class="hero-poster hero-poster-back"><img id="heroBack" src="/posters/default.svg" alt="Кино афишасы" /></div>
+            <div class="hero-poster hero-poster-main"><img id="heroMainImg" src="/posters/default.svg" alt="Басты премьера" /><div class="hero-film-label"><span>БАСТЫ ПРЕМЬЕРА</span><strong id="heroTitle">Фильм жүктелуде</strong><small id="heroMeta"></small></div></div>
+            <div class="hero-sticker"><b>400</b><small>ОРЫНДЫҚ<br>GRAND HALL</small></div>
+            <div class="deco-spark">✳</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-strip"><div class="container stats-grid"><div><strong id="statMovies">30</strong><small>Қазіргі фильм</small></div><div><strong>3</strong><small>Заманауи зал</small></div><div><strong>800</strong><small>Жалпы орын</small></div><div><strong>21</strong><small>Күнге сеанстар</small></div></div></div>
+      <section class="section container"><div class="section-heading"><div><span class="eyebrow">ҚАЗАҚСТАНДА ҚАЗІР</span><h2>Қазір экранда <span>🔥</span></h2><p>Қазақстан кинотеатрларындағы фильмдер</p></div><button class="text-button" data-page="movies">Барлық фильмдерді көру ↗</button></div><div id="homeMovies" class="movies-grid"><div class="loading-card">Фильмдер жүктелуде...</div></div></section>
+      <section class="section section-alt"><div class="container"><div class="section-heading"><div><span class="eyebrow">БҮГІНГІ БАҒДАРЛАМА</span><h2>Бүгінгі <em>сеанстар</em></h2><p>Бос орындарды қарап, билетті бірден таңдаңыз</p></div><button class="text-button" data-page="sessions">Толық кесте ↗</button></div><div id="homeSessions" class="mini-sessions"></div></div></section>
+      <section class="section container"><div class="section-heading"><div><span class="eyebrow">НЕГЕ БІЗ?</span><h2>Киноны <em>басқаша сезін</em></h2></div></div><div class="features-grid"><article class="feature"><div class="feature-icon">🍿</div><h3>Жаңа премьералар</h3><p>Әртүрлі жанрдағы қызықты фильмдерді бір жерден көріңіз.</p></article><article class="feature"><div class="feature-icon">💺</div><h3>Өзіңіз таңдаған орын</h3><p>Зал схемасынан бос орынды белгілеп, броньдаңыз.</p></article><article class="feature"><div class="feature-icon">🎬</div><h3>Үлкен экран</h3><p>400 орындық Grand Hall және тағы екі ыңғайлы зал.</p></article><article class="feature"><div class="feature-icon">📱</div><h3>Онлайн бронь</h3><p>Телефоннан немесе компьютерден бірнеше қадамда билет алыңыз.</p></article></div></section>
+      <section class="section container"><div class="banner"><div><span class="eyebrow">КИНО КҮНІН БҮГІН ЖОСПАРЛА</span><h2>Жақсы фильмге — <br><em>жақсы орын!</em></h2><p>30 фильм • 3 зал • 800 орын</p><button class="btn btn-light" data-page="sessions">Сеансты таңдау ↗</button></div><div class="banner-ring"><span>КИНО<br>ТЕАТР</span></div></div></section>
+    </section>
+
+    <!-- ФИЛЬМДЕР -->
+    <section id="page-movies" class="page"><div class="page-intro container"><span class="eyebrow">КАТАЛОГ</span><h1>Біздің <em>фильмдер</em></h1><p>Өзіңізге ұнайтын жанрды тауып, киноға шақырыңыз.</p></div><div class="container section-tight"><div class="filters-bar"><label class="search-field">⌕ <input id="movieSearch" placeholder="Фильм атауы бойынша іздеу..." autocomplete="off" /></label><select id="movieCountry" aria-label="Ел"><option value="all">Барлық ел</option><option value="kz">🇰🇿 Қазақстан фильмдері</option><option value="other">Шетелдік фильмдер</option></select><select id="movieSort" aria-label="Сұрыптау"><option value="rating">Рейтингі жоғары</option><option value="votes">Көп бағаланған</option><option value="title">Атауы бойынша</option><option value="duration">Ұзақтығы бойынша</option></select></div><div id="genreChips" class="chips"></div><div class="results-meta"><span id="movieCount">Фильмдер жүктелуде...</span><span>★ Рейтинг — көрермендер бағасы</span></div><div id="allMovies" class="movies-grid"></div></div></section>
+
+    <!-- СЕАНСТАР -->
+    <section id="page-sessions" class="page"><div class="page-intro container"><span class="eyebrow">КИНО КЕСТЕСІ</span><h1>Сеанс <em>таңдау</em></h1><p>Күнді, фильмді және уақытты таңдаңыз. Бос орындар көрсетіледі.</p></div><div class="container section-tight"><div class="session-tools"><div><h3>Қай күні барасыз?</h3><div id="dateTabs" class="date-tabs"></div></div><div class="session-filter"><label for="sessionMovie">Фильмді сүзу</label><select id="sessionMovie"><option value="all">Барлық фильмдер</option></select></div></div><div class="schedule-head"><strong id="scheduleDateLabel">Сеанстар</strong><small id="scheduleCounter"></small></div><div id="sessionsList" class="sessions-list"><div class="loading-card">Сеанстар жүктелуде...</div></div></div></section>
+
+    <!-- ЗАЛДАР -->
+    <section id="page-halls" class="page"><div class="page-intro container"><span class="eyebrow">БІЗДІҢ КЕҢІСТІК</span><h1>Үлкен <em>залдар</em></h1><p>Кино көруді әркім өзі қалағандай таңдай алады.</p></div><div class="container section-tight"><div id="hallsGrid" class="halls-grid"><div class="loading-card">Залдар жүктелуде...</div></div><div class="hall-detail"><div><span class="eyebrow">ОРЫНДЫ ТАҢДАУ</span><h2>Grand Hall — <em>400 орын</em></h2><p>Залда 20 қатар бар, әр қатарда 20 орын орналасқан. Бос орындарды броньдау кезінде нақты уақыттағы база бойынша көресіз.</p><button class="btn btn-primary" data-page="sessions">Бос орындарды көру ↗</button></div><div class="hall-art"><div class="screen-shape">КИНО ЭКРАНЫ</div><div id="hallPreview" class="seat-preview"></div></div></div></div></section>
+
+    <!-- БИЛЕТТЕР -->
+    <section id="page-tickets" class="page"><div class="page-intro container"><span class="eyebrow">МЕНІҢ БРОНЬДАРЫМ</span><h1>Билетімді <em>табу</em></h1><p>Бронь коды мен телефон нөмірі арқылы билетті тексеріңіз.</p></div><div class="container section-tight"><div class="ticket-layout"><div class="panel"><h2>Броньды іздеу</h2><p class="muted">Броньдаған соң берілген кодты енгізіңіз.</p><form id="ticketSearchForm" class="form-stack"><label>Бронь коды<input id="lookupCode" required placeholder="Мысалы: KT-ABC123..." /></label><label>Телефон нөмірі<input id="lookupPhone" required placeholder="+77001234567" /></label><button class="btn btn-primary btn-block" type="submit">Билетті табу →</button></form><div id="ticketSearchResult"></div></div><div class="ticket-side"><span class="ticket-side-icon">🎟</span><h2>Сіздің кино билеттеріңіз</h2><p>Бронь коды — орынды сақтағаныңызды растайтын белгі. Бұл жобада төлем жасалмайды. Тіркелгіге кірсеңіз, барлық билеттер кабинетте сақталады.</p><div class="ticket-side-footer">КИНО ТЕАТР <span>•</span> СЕНІҢ КИНО ӘЛЕМІҢ</div></div></div></div></section>
+
+    <!-- БІЗ ТУРАЛЫ -->
+    <section id="page-about" class="page"><div class="page-intro container"><span class="eyebrow">КИНО ТЕАТР ТУРАЛЫ</span><h1>Кино бізді <em>біріктіреді</em></h1><p>Киноға деген сүйіспеншілік пен жайлы атмосфера — біздің басты мақсатымыз.</p></div><div class="container section-tight"><div class="about-story"><div class="about-deco"><span class="about-big">КИНО<br>ТЕАТР.</span><span class="about-small">БҮГІН • ЕРТЕҢ • ӘРҚАШАН</span></div><div><span class="eyebrow">БІЗДІҢ ОҚИҒА</span><h2>Әр билет — <em>жаңа әсер</em></h2><p>КИНО ТЕАТР — студенттік веб-жоба. Мұнда фильмдерді қарауға, сеансты таңдауға, залдағы орындарды броньдауға және өз билеттеріңізді тексеруге болады.</p><p>Сайттың артқы жағында Node.js және PostgreSQL деректер базасы жұмыс істейді. 3 залдың жалпы сыйымдылығы — 800 орын.</p><div class="about-numbers"><div><strong>18+</strong><small>Фильм</small></div><div><strong>3</strong><small>Зал</small></div><div><strong>800</strong><small>Орын</small></div></div></div></div><div class="section-heading faq-heading"><div><span class="eyebrow">ЖИІ ҚОЙЫЛАТЫН СҰРАҚТАР</span><h2>Сұрақтар мен <em>жауаптар</em></h2></div></div><div class="faq"><details><summary>Билетті қалай броньдаймын?</summary><p>Сеанстар бөлімін ашыңыз, уақытын таңдап, залдан бос орындарды белгілеңіз. Аты-жөніңізді және телефоныңызды енгізіңіз.</p></details><details><summary>Броньдалған орынды қалай көремін?</summary><p>Менің билеттерім бөліміне өтіп, бронь коды мен телефон нөмірін енгізіңіз.</p></details><details><summary>Бір уақытта қанша орын алуға болады?</summary><p>Бір броньға 1-ден 8-ге дейін орын таңдауға болады. Grand Hall залында 400 орын бар.</p></details><details><summary>Нақты ақшамен төлем жасала ма?</summary><p>Жоқ. Бұл оқу жобасы, сондықтан бронь деректер базасында тіркеледі, бірақ нақты төлем қабылданбайды.</p></details></div><div class="contact-wrap"><div><span class="eyebrow">БАЙЛАНЫС</span><h2>Бізге <em>жазыңыз</em></h2><p>Сұрағыңыз немесе ұсынысыңыз болса, хабарлама қалдырыңыз. Ол PostgreSQL базасында сақталады.</p><p class="muted">Бұл — оқу жобасындағы демонстрациялық байланыс формасы.</p></div><form id="contactForm" class="form-stack panel"><label>Аты-жөніңіз<input name="full_name" placeholder="Аты-жөніңіз" minlength="2" required /></label><label>Email<input name="email" type="email" placeholder="mail@example.com" required /></label><label>Хабарлама<textarea name="message" rows="5" minlength="10" placeholder="Хабарламаңызды жазыңыз..." required></textarea></label><button type="submit" class="btn btn-primary btn-block">Хабарлама жіберу ↗</button><p id="contactStatus" class="form-notice" role="status"></p></form></div></div></section>
+
+    <!-- КАБИНЕТ -->
+    <section id="page-account" class="page"><div class="page-intro container"><span class="eyebrow">ЖЕКЕ КАБИНЕТ</span><h1>Менің <em>кабинетім</em></h1><p>Сатып алған билеттер тарихы, фильмдерге баға және жеке деректер.</p></div><div class="container section-tight"><div id="accountRoot"></div></div></section>
+
+    <!-- ЖУРНАЛ БӨЛІМІ -->
+    <section id="page-journal" class="page">
+  <div class="page-intro container">
+    <h1>📋 Өзгерістер журналы</h1>
+    <p>Қоймадағы өнімдерді және өзгерістер тарихын бақылау</p>
+  </div>
+
+  <div class="container section-tight">
+    <div id="journalRoot" class="panel">
+      Журнал жүктелуде...
+    </div>
+  </div>
+</section>
+
+    <!-- ӘКІМШІ ПАНЕЛІ -->
+    <section id="page-admin" class="page"><div class="page-intro container"><span class="eyebrow">БАСҚАРУ ПАНЕЛІ</span><h1>Әкімші <em>бөлімі</em></h1><p>Фильмдер, сеанстар, броньдар және статистика.</p></div><div class="container section-tight"><div id="adminRoot" class="panel admin-root"></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-top"><div><a href="#home" data-page="home" class="brand"><span class="brand-icon"><span>▶</span></span><span class="brand-text">КИНО<span>ТЕАТР</span><small>СЕНІҢ КИНО ӘЛЕМІҢ</small></span></a><p>Киноға билет таңдау ешқашан мұндай оңай болған емес.</p></div><div><h4>Сайт мәзірі</h4><a href="#movies" data-page="movies">Фильмдер</a><a href="#sessions" data-page="sessions">Сеанстар</a><a href="#halls" data-page="halls">Біздің залдар</a></div><div><h4>Көмек</h4><a href="#account" data-page="account">Менің кабинетім</a><a href="#tickets" data-page="tickets">Билет табу</a><a href="#about" data-page="about">Сұрақ-жауап</a><a href="#admin" data-page="admin">Әкімші панелі</a></div><div class="footer-news"><h4>КИНО ТЕАТР</h4><p>Үлкен эмоция. Керемет фильм. Жақсы естеліктер.</p><span class="footer-icon-row">🎬 &nbsp; 🍿 &nbsp; 🎟</span></div></div><div class="container footer-bottom"><span>© 2026 КИНО ТЕАТР. Студенттік оқу жобасы.</span><span>HTML • CSS • JavaScript • Node.js • PostgreSQL</span></div></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal" aria-modal="true" role="dialog" aria-label="Кино туралы ақпарат" hidden><div class="modal-backdrop" data-close-modal></div><div class="modal-window"><button class="modal-close" type="button" data-close-modal aria-label="Жабу">✕</button><div id="modalContent"></div></div></div>
+  <script src="/script.js?v=4" defer></script>
+</body>
+</html>

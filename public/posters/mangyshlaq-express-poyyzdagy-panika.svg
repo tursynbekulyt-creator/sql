@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#845d1f"/><stop offset="1" stop-color="#253f12"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></linearGradient></defs>
+<rect width="480" height="720" fill="url(#g)"/>
+<circle cx="377" cy="233" r="150" fill="#e5aa4c" opacity=".28"/><circle cx="163" cy="433" r="110" fill="#e5aa4c" opacity=".18"/>
+<circle cx="377" cy="233" r="70" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<rect width="480" height="720" fill="url(#s)"/>
+<g font-family="Manrope,Segoe UI,Arial,sans-serif" font-weight="800" fill="#fff"><text x="40" y="357" font-size="38">Mangyshlaq</text><text x="40" y="401" font-size="38">express.</text><text x="40" y="445" font-size="38">Пойыздағы</text><text x="40" y="488" font-size="38">паника</text>
+<rect x="40" y="538" width="105" height="30" rx="15" fill="#fff" fill-opacity=".22"/>
+<text x="54" y="559" font-size="17" font-weight="700">Комедия</text>
+<text x="40" y="676" font-size="17" font-weight="600" fill-opacity=".85">Қазақстан • 2026</text></g></svg>

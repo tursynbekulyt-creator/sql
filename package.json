@@ -1,0 +1,18 @@
+{
+  "name": "kino-teatr-400",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Kino Teatr - PostgreSQL-пен жұмыс істейтін кинотеатр сайты",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:400": "node test-400.js",
+    "check": "node --check server.js && node --check public/script.js && node --check fetch-posters.js",
+    "posters": "node fetch-posters.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "pg": "^8.16.3"
+  }
+}
